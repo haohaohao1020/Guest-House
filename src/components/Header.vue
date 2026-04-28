@@ -53,7 +53,7 @@
       
       <!-- 移动端菜单按钮 -->
       <div class="mobile-menu-btn" @click="showMobileMenu = !showMobileMenu">
-        <el-icon><Menu /></el-icon>
+        <i class="el-icon-menu"></i>
       </div>
     </div>
     
@@ -79,13 +79,8 @@
 </template>
 
 <script>
-import { Menu } from '@element-ui/icons'
-
 export default {
   name: 'Header',
-  components: {
-    Menu
-  },
   data() {
     return {
       showMobileMenu: false
