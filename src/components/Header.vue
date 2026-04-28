@@ -1,14 +1,19 @@
 <template>
   <header class="header">
-    <div class="header-container container flex-between">
-      <!-- Logo -->
+    <div class="header-container container">
+      <!-- 移动端菜单按钮 (左侧) -->
+      <div class="mobile-menu-btn" @click="showMobileMenu = !showMobileMenu">
+        <i class="el-icon-menu"></i>
+      </div>
+      
+      <!-- Logo (中间) -->
       <div class="logo" @click="goHome">
         <span class="logo-icon">🏡</span>
         <span class="logo-text">Guest House</span>
       </div>
       
-      <!-- 导航菜单 -->
-      <nav class="nav-menu flex">
+      <!-- 导航菜单 (PC端中间) -->
+      <nav class="nav-menu">
         <router-link 
           :to="{ path: '/' }" 
           class="nav-item"
@@ -33,27 +38,22 @@
         </router-link>
       </nav>
       
-      <!-- 用户操作区 -->
-      <div class="user-actions flex-center">
+      <!-- 用户操作区 (右侧) -->
+      <div class="user-actions">
         <template v-if="isLoggedIn">
-          <router-link :to="{ path: '/profile' }" class="user-info flex-center">
+          <router-link :to="{ path: '/profile' }" class="user-info">
             <el-avatar :size="32" :src="userInfo.avatar">
               <span class="avatar-text">{{ userInfo.nickname?.charAt(0) }}</span>
             </el-avatar>
-            <span class="user-name">{{ userInfo.nickname }}</span>
+            <span class="user-name pc-only">{{ userInfo.nickname }}</span>
           </router-link>
-          <span class="divider">|</span>
-          <button class="logout-btn" @click="handleLogout">退出登录</button>
+          <span class="divider pc-only">|</span>
+          <button class="logout-btn pc-only" @click="handleLogout">退出</button>
         </template>
         <template v-else>
           <router-link :to="{ path: '/login' }" class="login-btn">登录</router-link>
           <router-link :to="{ path: '/register' }" class="register-btn">注册</router-link>
         </template>
-      </div>
-      
-      <!-- 移动端菜单按钮 -->
-      <div class="mobile-menu-btn" @click="showMobileMenu = !showMobileMenu">
-        <i class="el-icon-menu"></i>
       </div>
     </div>
     
@@ -137,15 +137,34 @@ export default {
 
 <style scoped lang="scss">
 .header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 1000;
+  left: 0;
+  right: 0;
+  z-index: 9999;
   background-color: var(--bg-white);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .header-container {
   height: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 移动端菜单按钮 */
+.mobile-menu-btn {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 8px;
+  order: -1;
+  z-index: 1;
 }
 
 /* Logo样式 */
@@ -154,6 +173,7 @@ export default {
   align-items: center;
   cursor: pointer;
   user-select: none;
+  z-index: 1;
   
   .logo-icon {
     font-size: 28px;
@@ -170,7 +190,11 @@ export default {
 
 /* 导航菜单 */
 .nav-menu {
+  display: flex;
+  align-items: center;
   height: 100%;
+  flex: 1;
+  justify-content: center;
 }
 
 .nav-item {
@@ -209,10 +233,15 @@ export default {
 
 /* 用户操作区 */
 .user-actions {
+  display: flex;
+  align-items: center;
   gap: 12px;
+  z-index: 1;
 }
 
 .user-info {
+  display: flex;
+  align-items: center;
   gap: 8px;
   text-decoration: none;
   color: var(--text-primary);
@@ -261,6 +290,7 @@ export default {
   text-decoration: none;
   border-radius: var(--border-radius);
   transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
 .login-btn {
@@ -280,31 +310,49 @@ export default {
   }
 }
 
-/* 移动端菜单按钮 */
-.mobile-menu-btn {
-  display: none;
-  font-size: 24px;
-  cursor: pointer;
-  color: var(--text-secondary);
+/* PC端显示 */
+.pc-only {
+  display: inline;
 }
 
 /* 移动端菜单 */
 .mobile-menu {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
   background-color: var(--bg-white);
   border-top: 1px solid var(--border-light-color);
-  padding: 8px 0;
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  z-index: 9998;
 }
 
 .mobile-menu-item {
-  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
   font-size: 14px;
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.3s ease;
+  border-bottom: 1px solid var(--border-light-color);
+  
+  i {
+    margin-right: 12px;
+    color: var(--primary-color);
+    font-size: 16px;
+  }
   
   &:hover {
     background-color: var(--primary-light-color);
     color: var(--primary-color);
+  }
+  
+  &:last-child {
+    border-bottom: none;
   }
 }
 
@@ -320,27 +368,108 @@ export default {
   transform: translateY(-10px);
 }
 
-/* 响应式适配 */
+/* ==================== 响应式适配 ==================== */
 @media screen and (max-width: 768px) {
   .header-container {
-    height: 56px;
+    height: 50px;
+    padding: 0 16px;
   }
   
-  .nav-menu,
-  .user-actions {
+  /* 移动端布局：菜单按钮(左) - Logo(中) - 登录注册(右) */
+  .mobile-menu-btn {
+    display: block;
+    order: 1;
+    padding: 4px;
+  }
+  
+  .logo {
+    order: 2;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    .logo-icon {
+      font-size: 22px;
+      margin-right: 4px;
+    }
+    
+    .logo-text {
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+  }
+  
+  .nav-menu {
     display: none;
   }
   
-  .mobile-menu-btn {
-    display: block;
+  .user-actions {
+    order: 3;
+    gap: 6px;
   }
   
-  .logo-text {
-    font-size: 16px;
+  .login-btn,
+  .register-btn {
+    padding: 4px 10px;
+    font-size: 12px;
   }
   
-  .logo-icon {
-    font-size: 24px;
+  .register-btn {
+    padding: 4px 12px;
+  }
+  
+  .user-info {
+    .user-name {
+      display: none;
+    }
+  }
+  
+  .divider,
+  .logout-btn {
+    display: none;
+  }
+  
+  .pc-only {
+    display: none;
+  }
+  
+  /* 移动端菜单 */
+  .mobile-menu {
+    top: 50px;
+    max-height: calc(100vh - 50px);
+  }
+  
+  .mobile-menu-item {
+    padding: 12px 20px;
+  }
+}
+
+/* 小屏手机适配 */
+@media screen and (max-width: 480px) {
+  .header-container {
+    height: 46px;
+    padding: 0 12px;
+  }
+  
+  .logo {
+    .logo-icon {
+      font-size: 20px;
+    }
+    
+    .logo-text {
+      font-size: 13px;
+    }
+  }
+  
+  .login-btn,
+  .register-btn {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+  
+  .mobile-menu {
+    top: 46px;
+    max-height: calc(100vh - 46px);
   }
 }
 </style>
