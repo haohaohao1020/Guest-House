@@ -1,0 +1,239 @@
+/* ==================== 移动端适配样式 ==================== */
+
+/* 基础适配 */
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 12px;
+  }
+
+  /* 导航栏移动端适配 */
+  .header-nav {
+    padding: 0 16px;
+  }
+
+  .header-nav .nav-menu {
+    display: none;
+  }
+
+  .header-nav .mobile-menu-btn {
+    display: block;
+  }
+
+  /* 首页内容适配 */
+  .home-banner {
+    height: 250px;
+  }
+
+  .home-section {
+    padding: 20px 0;
+  }
+
+  .section-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  /* 卡片网格适配 */
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* 列表页适配 */
+  .list-container {
+    flex-direction: column;
+  }
+
+  .filter-sidebar {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .list-content {
+    width: 100%;
+  }
+
+  /* 民宿卡片适配 */
+  .homestay-card {
+    flex-direction: column;
+  }
+
+  .homestay-card .card-image {
+    width: 100%;
+    height: 180px;
+  }
+
+  .homestay-card .card-content {
+    width: 100%;
+    padding: 12px;
+  }
+
+  /* 详情页适配 */
+  .detail-container {
+    flex-direction: column;
+  }
+
+  .detail-main {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .detail-sidebar {
+    width: 100%;
+    position: static;
+    margin-top: 0;
+  }
+
+  /* 图片轮播适配 */
+  .image-gallery {
+    height: 250px;
+  }
+
+  /* 个人中心适配 */
+  .profile-container {
+    flex-direction: column;
+  }
+
+  .profile-sidebar {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .profile-sidebar .sidebar-item {
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+    padding: 8px 12px;
+  }
+
+  .profile-content {
+    width: 100%;
+  }
+
+  /* 后台管理适配 */
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+
+  .admin-sidebar .sidebar-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .admin-sidebar .menu-item {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+    padding: 8px 12px;
+  }
+
+  .admin-content {
+    width: 100%;
+  }
+
+  /* 表格适配 */
+  .el-table {
+    font-size: 12px;
+  }
+
+  .el-table th,
+  .el-table td {
+    padding: 8px 4px;
+  }
+
+  /* 表单适配 */
+  .el-form-item__label {
+    width: 80px !important;
+  }
+
+  .el-form-item__content {
+    margin-left: 80px !important;
+  }
+
+  /* 按钮适配 */
+  .el-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* 弹窗适配 */
+  .el-dialog {
+    width: 90% !important;
+    margin: 10vh auto !important;
+  }
+
+  /* 页脚适配 */
+  .footer {
+    padding: 20px 0;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-section {
+    margin-bottom: 16px;
+  }
+
+  .footer-section:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* 小屏手机适配 */
+@media screen and (max-width: 480px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .home-banner {
+    height: 200px;
+  }
+
+  .image-gallery {
+    height: 200px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+
+  .price-tag {
+    font-size: 20px;
+  }
+}
+
+/* 横屏适配 */
+@media screen and (max-width: 1024px) and (orientation: landscape) {
+  .home-banner {
+    height: 200px;
+  }
+
+  .image-gallery {
+    height: 200px;
+  }
+}

@@ -1,0 +1,327 @@
+/* ==================== 全局重置样式 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: #333;
+  background-color: #f9f9f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== 主题变量 ==================== */
+:root {
+  /* 主色调 - 清新治愈系 */
+  --primary-color: #7ac6a2;
+  --primary-hover-color: #68b38f;
+  --primary-light-color: #e8f5ef;
+  
+  /* 辅助色 */
+  --secondary-color: #ffd166;
+  --accent-color: #ff6b6b;
+  
+  /* 背景色 */
+  --bg-color: #f9f9f9;
+  --bg-white: #ffffff;
+  --bg-light: #f5f8f6;
+  
+  /* 文字颜色 */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --text-white: #ffffff;
+  
+  /* 边框色 */
+  --border-color: #e5e5e5;
+  --border-light-color: #f0f0f0;
+  
+  /* 阴影 */
+  --box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --box-shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.12);
+  
+  /* 圆角 */
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 20px;
+}
+
+/* ==================== 通用工具类 ==================== */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-around {
+  justify-content: space-around;
+  align-items: center;
+}
+
+.flex-start {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.flex-end {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-light {
+  color: var(--text-light);
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==================== 页面容器 ==================== */
+.page-container {
+  min-height: calc(100vh - 140px);
+  padding: 20px 0;
+  background-color: var(--bg-color);
+}
+
+/* ==================== 卡片样式 ==================== */
+.card {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--box-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ==================== 按钮样式优化 ==================== */
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--text-white) !important;
+  border-radius: var(--border-radius) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover-color) !important;
+  border-color: var(--primary-hover-color) !important;
+}
+
+.btn-outline {
+  background-color: transparent !important;
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  border-radius: var(--border-radius) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-light-color) !important;
+}
+
+/* ==================== 价格标签样式 ==================== */
+.price-tag {
+  color: var(--accent-color);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.price-tag::before {
+  content: '¥';
+  font-size: 14px;
+  margin-right: 2px;
+}
+
+.price-tag small {
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: normal;
+}
+
+/* ==================== 评分样式 ==================== */
+.rating {
+  display: flex;
+  align-items: center;
+  color: var(--secondary-color);
+}
+
+.rating .el-rate {
+  margin-right: 8px;
+}
+
+.rating-text {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ==================== 标签样式 ==================== */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--primary-color);
+  background-color: var(--primary-light-color);
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+/* ==================== 响应式布局 ==================== */
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .page-container {
+    padding: 16px 0;
+  }
+
+  .card {
+    border-radius: var(--border-radius);
+  }
+}
+
+/* ==================== Element UI 样式优化 ==================== */
+.el-menu {
+  border: none;
+  background-color: transparent;
+}
+
+.el-menu-item {
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.el-menu-item:hover {
+  background-color: var(--primary-light-color);
+  color: var(--primary-color);
+}
+
+.el-menu-item.is-active {
+  color: var(--primary-color);
+}
+
+.el-menu-item.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background-color: var(--primary-color);
+  border-radius: 2px;
+}
+
+.el-carousel__button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.el-carousel__button.is-active {
+  background-color: var(--text-white);
+}
+
+.el-input__inner {
+  border-radius: var(--border-radius);
+}
+
+.el-select .el-input__inner {
+  border-radius: var(--border-radius);
+}
+
+.el-date-editor .el-input__inner {
+  border-radius: var(--border-radius);
+}
+
+.el-tabs__item {
+  color: var(--text-secondary);
+}
+
+.el-tabs__item.is-active {
+  color: var(--primary-color);
+}
+
+.el-tabs__active-bar {
+  background-color: var(--primary-color);
+}
+
+.el-pagination.is-background .el-pager li:not(.disabled).is-active {
+  background-color: var(--primary-color);
+}
+
+.el-table th {
+  background-color: var(--bg-light);
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--border-light-color);
+  padding-bottom: 16px;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid var(--border-light-color);
+  padding-top: 16px;
+}
+
+/* 引入移动端适配样式 */
+@import './mobile.scss';
